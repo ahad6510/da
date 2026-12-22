@@ -63,7 +63,7 @@ sequences = [
 min_sup = 2
 patterns = spade(sequences, min_sup)
 
-print("Name: Mohd Ayan (24BCD049)")
+
 print("-" * 40)
 print(f"Minimum support = {min_sup}")
 print("Frequent Sequential Patterns:")
