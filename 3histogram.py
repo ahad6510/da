@@ -38,3 +38,17 @@ print("Maximum students:", edges[np.argmax(frequency)],
 
 print("Minimum students:", edges[np.argmin(frequency)],
       "-", edges[np.argmin(frequency)+1]-1)
+
+# Check the shape of the distribution
+mean = data['Marks'].mean()
+median = data['Marks'].median()
+
+print("Mean:", round(mean, 2))
+print("Median:", median)
+
+if abs(mean - median) <= 1:
+    print("The distribution is approximately symmetric.")
+elif mean > median:
+    print("The distribution is right (positively) skewed.")
+else:
+    print("The distribution is left (negatively) skewed.")

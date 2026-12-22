@@ -1,4 +1,3 @@
-
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -26,13 +25,13 @@ print("Mean:", mean)
 print("Median:", median)
 
 # Check skewness
-if mean > median:
-    print("Distribution is Positively Skewed")
-elif mean < median:
-    print("Distribution is Negatively Skewed")
-else:
+if abs(mean - median) <= 1:
     print("Distribution is Approximately Symmetric")
+elif mean > median:
+    print("Distribution is Positively Skewed")
+else:
+    print("Distribution is Negatively Skewed")
 
-# Find possible unusual observations
+# Unusual observations
 print("Minimum Marks:", min(marks))
 print("Maximum Marks:", max(marks))

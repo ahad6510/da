@@ -1,36 +1,33 @@
-
-import numpy as np
 import matplotlib.pyplot as plt
 
-# Dataset
-X = np.array([1, 2, 3, 4, 5])
-y = np.array([2, 4, 5, 4, 5])
+# Data
+X = [1, 2, 3, 4, 5]
+Y = [2, 4, 5, 4, 5]
 
-# Calculate mean
-mean_x = np.mean(X)
-mean_y = np.mean(y)
+# Means
+mean_x = sum(X) / len(X)
+mean_y = sum(Y) / len(Y)
 
-# Calculate slope (m)
-m = np.sum((X - mean_x) * (y - mean_y)) / np.sum((X - mean_x) ** 2)
+# Slope (m) and intercept (b)
+top = 0
+bottom = 0
+for x, y in zip(X, Y):
+    top += (x - mean_x) * (y - mean_y)
+    bottom += (x - mean_x) ** 2
 
-# Calculate intercept (c)
-c = mean_y - m * mean_x
+m = top / bottom
+b = mean_y - m * mean_x
 
-# Predict values
-y_pred = m * X + c
+print("Slope:", round(m, 2))
+print("Intercept:", round(b, 2))
 
-# Display results
-print("Slope:", m)
-print("Intercept:", c)
-print("Predicted Values:", y_pred)
+# Predicted values
+y_pred = [m * x + b for x in X]
 
-# Visualize
-plt.scatter(X, y, color='blue', label='Actual Data')
-plt.plot(X, y_pred, color='red', label='Regression Line')
-
+# Graph
+plt.scatter(X, Y, label="Data")
+plt.plot(X, y_pred, color="red", label="Regression Line")
 plt.xlabel("X")
 plt.ylabel("Y")
-plt.title("Linear Regression from Scratch")
 plt.legend()
-plt.grid()
 plt.show()
